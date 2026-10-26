@@ -5,11 +5,13 @@ public:
             return n;
         }
         vector<int> dp(n+1);
-        dp[1] = 1;
-        dp[2] = 2;
+        int prev2 = 1;
+        int prev = 2;
         for(int i=3;i<=n;i++){
-            dp[i] = dp[i-1] + dp[i-2];
+            int curri = prev2 + prev;
+            prev2 = prev;
+            prev = curri;
         }
-        return dp[n];
+        return prev;
     }
 };
