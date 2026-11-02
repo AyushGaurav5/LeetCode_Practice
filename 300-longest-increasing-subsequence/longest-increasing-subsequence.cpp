@@ -1,7 +1,7 @@
 class Solution {
 public:
 
-    int solve(vector<int> &nums,int idx,int prev_idx,vector<vector<unsigned int>> &memo){
+    int solve(vector<int> &nums,int idx,int prev_idx,vector<vector<int>> &memo){
         int n = nums.size();
         if(idx == n){
             return 0;
@@ -19,7 +19,7 @@ public:
 
     int lengthOfLIS(vector<int>& nums) {
         int n = nums.size();
-        vector<vector<unsigned int>> memo(n,vector<unsigned int> (n+1,-1));
+        vector<vector<int>> memo(n,vector<int> (n+1,-1));
         return solve(nums,0,-1,memo);
     }
 };
