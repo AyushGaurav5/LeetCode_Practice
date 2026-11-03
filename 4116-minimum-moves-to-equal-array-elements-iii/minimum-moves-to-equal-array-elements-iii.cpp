@@ -4,7 +4,9 @@ public:
         int n = nums.size();
         int maxEle = 0;
         for(int i=0;i<n;i++){
-            maxEle = max(maxEle,nums[i]);
+            if(nums[i] > maxEle){
+                maxEle = nums[i];
+            }
         }
         int moves = 0;
         for(int i=0;i<n;i++){
