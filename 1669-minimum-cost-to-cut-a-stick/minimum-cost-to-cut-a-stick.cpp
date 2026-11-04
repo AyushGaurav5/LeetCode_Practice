@@ -17,11 +17,11 @@ public:
     }
 
     int minCost(int n, vector<int>& cuts) {
+        int N = cuts.size();
         sort(cuts.begin(),cuts.end());
         cuts.push_back(n);
         cuts.insert(cuts.begin(),0);
-        int N = cuts.size();
         vector<vector<int>> memo(N+1,vector<int> (N+1,-1));
-        return solve(cuts,1,N-2,memo);
+        return solve(cuts,1,N,memo);
     }
 };
