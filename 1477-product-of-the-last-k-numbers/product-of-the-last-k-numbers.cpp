@@ -1,20 +1,24 @@
 class ProductOfNumbers {
 public:
-    vector<int> nums;
+    vector<int> pref;
     ProductOfNumbers() {
-        
+        pref.push_back(1);
     }
     
     void add(int num) {
-        nums.push_back(num);
+        if(num == 0){
+            pref.clear();
+            pref.push_back(1);
+        }
+        else{
+            pref.push_back(pref.back()*num);
+        }
     }
     
     int getProduct(int k) {
-        int ans = 1;
-        int n = nums.size();
-        for(int i=n-1;i>=n-k;i--){
-            ans *= nums[i];
-        }
+        int n = pref.size();
+        if(k>=n) return 0;
+        int ans = (pref[n-1]/pref[n-k-1]);
         return ans;
     }
 };
