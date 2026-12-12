@@ -15,19 +15,19 @@ public:
     // }
 
     int numOfWays(int n) {
-        vector<vector<int>> dp(n+1,vector<int> (2));
-        dp[0][0] = 6;
-        dp[0][1] = 6;
+        vector<int> prev(2,6);
         for(int i=1;i<n;i++){
+            vector<int> curr(n+1);
             for(int j=0;j<2;j++){
                 if(j==0){
-                    dp[i][j] = (3LL * dp[i-1][0] + 2LL * dp[i-1][1]) % mod;
+                    curr[j] = (3LL * prev[0] + 2LL * prev[1]) % mod;
                 }
                 else{
-                    dp[i][j] = (2LL * dp[i-1][0] + 2LL * dp[i-1][1]) % mod;
+                    curr[j] = (2LL * prev[0] + 2LL * prev[1]) % mod;
                 }
             }
+            prev = curr;
         }
-        return (dp[n-1][0] + dp[n-1][1]) % mod;
+        return (prev[0] + prev[1]) % mod;
     }
 };
