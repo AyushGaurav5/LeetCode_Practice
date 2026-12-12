@@ -18,14 +18,8 @@ public:
         vector<int> prev(2,6);
         for(int i=1;i<n;i++){
             vector<int> curr(n+1);
-            for(int j=0;j<2;j++){
-                if(j==0){
-                    curr[j] = (3LL * prev[0] + 2LL * prev[1]) % mod;
-                }
-                else{
-                    curr[j] = (2LL * prev[0] + 2LL * prev[1]) % mod;
-                }
-            }
+            curr[0] = (3LL * prev[0] + 2LL * prev[1]) % mod;
+            curr[1] = (2LL * prev[0] + 2LL * prev[1]) % mod;
             prev = curr;
         }
         return (prev[0] + prev[1]) % mod;
