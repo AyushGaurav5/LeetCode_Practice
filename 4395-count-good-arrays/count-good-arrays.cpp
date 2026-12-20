@@ -29,18 +29,21 @@ public:
     int countGoodArrays(vector<int>& nums) {
         int n = nums.size();
 
-        vector<vector<long long>> dp(n+1,vector<long long> (102));
+        // vector<vector<long long>> dp(n+1,vector<long long> (102));
+        vector<long long> prev(102);
         long long ans = 0;
         for(int i=1;i<=nums[0];i++){
-            dp[0][i] = 1;
+            prev[i] = 1;
         }
         for(int i=1;i<n;i++){
+            vector<long long> curr(102);
             for(int j=1;j<=nums[i];j++){
-                dp[i][j] = (dp[i-1][j-1] + dp[i-1][j] + dp[i-1][j+1]) % MOD;
+                curr[j] = (prev[j-1] + prev[j] + prev[j+1]) % MOD;
             }
+            prev = curr;
         }
         for (int v = 1; v <= 100; v++) {
-            ans = (ans + dp[n-1][v]) % MOD;
+            ans = (ans + prev[v]) % MOD;
         }
 
         return ans;
