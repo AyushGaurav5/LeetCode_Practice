@@ -13,16 +13,16 @@ public:
         if(memo.count(find)){
             return memo[find];
         }
-        vector<int> freq(26, 0);
-        for (int i = 0; i < n; i++) {
-            freq[s1[i] - 'a']++;
-            freq[s2[i] - 'a']--;
-        }
-        for (int x : freq) {
-            if (x != 0) {
-                return memo[find] = false;
-            }
-        }
+        // vector<int> freq(26, 0);
+        // for (int i = 0; i < n; i++) {
+        //     freq[s1[i] - 'a']++;
+        //     freq[s2[i] - 'a']--;
+        // }
+        // for (int x : freq) {
+        //     if (x != 0) {
+        //         return memo[find] = false;
+        //     }
+        // }
         bool ans = false;
         for(int i=1;i<n;i++){
             if((solve(s1.substr(0,i),s2.substr(n-i,i),memo) && solve(s1.substr(i,n-i),s2.substr(0,n-i),memo)) || (solve(s1.substr(0,i),s2.substr(0,i),memo) && solve(s1.substr(i,n-i),s2.substr(i,n-i),memo))){
