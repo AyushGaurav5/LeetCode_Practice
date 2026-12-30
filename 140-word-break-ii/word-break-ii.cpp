@@ -5,11 +5,8 @@ public:
         int n = s.length();
         unordered_set<string> st(wordDict.begin(),wordDict.end());
         vector<vector<string>> dp(n+1);
-        vector<bool> vis(n+1,false);
         dp[n] = {""};
-        vis[n] = true;
         for(int i=n-1;i>=0;i--){
-            vis[i] = true;
             for(int j=i;j<n;j++){
                 string word = s.substr(i,j-i+1);
                 if(st.find(word) != st.end()){
