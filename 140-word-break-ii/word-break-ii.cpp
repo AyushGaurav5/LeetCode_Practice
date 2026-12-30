@@ -13,22 +13,21 @@ public:
             return memo[i];
         }
         vis[i] = true;
-        vector<string> ans;
         for(int j=i;j<n;j++){
             string word = s.substr(i,j-i+1);
             if(st.find(word) != st.end()){
                 vector<string> suffix = solve(s,j+1,st);
                 for(auto str : suffix){
                     if(str == ""){
-                        ans.push_back(word);
+                        memo[i].push_back(word);
                     }
                     else{
-                        ans.push_back(word + " " + str);
+                        memo[i].push_back(word + " " + str);
                     }
                 }
             }
         }
-        return memo[i] = ans;
+        return memo[i];
     }
 
     vector<string> wordBreak(string s, vector<string>& wordDict) {
