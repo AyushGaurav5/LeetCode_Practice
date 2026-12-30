@@ -1,40 +1,30 @@
 class Solution {
 public:
 
-    vector<vector<string>> memo;
-    vector<bool> vis;
-
-    vector<string> solve(string &s,int i,unordered_set<string> &st){
+    vector<string> wordBreak(string s, vector<string>& wordDict) {
         int n = s.length();
-        if(i == n){
-            return {""};
-        }
-        if(vis[i]){
-            return memo[i];
-        }
-        vis[i] = true;
-        for(int j=i;j<n;j++){
-            string word = s.substr(i,j-i+1);
-            if(st.find(word) != st.end()){
-                vector<string> suffix = solve(s,j+1,st);
-                for(auto str : suffix){
-                    if(str == ""){
-                        memo[i].push_back(word);
-                    }
-                    else{
-                        memo[i].push_back(word + " " + str);
+        unordered_set<string> st(wordDict.begin(),wordDict.end());
+        vector<vector<string>> dp(n+1);
+        vector<bool> vis(n+1,false);
+        dp[n] = {""};
+        vis[n] = true;
+        for(int i=n-1;i>=0;i--){
+            vis[i] = true;
+            for(int j=i;j<n;j++){
+                string word = s.substr(i,j-i+1);
+                if(st.find(word) != st.end()){
+                    vector<string> suffix = dp[j+1];
+                    for(auto &str : suffix){
+                        if(str == ""){
+                            dp[i].push_back(word);
+                        }
+                        else{
+                            dp[i].push_back(word + " " + str);
+                        }
                     }
                 }
             }
         }
-        return memo[i];
-    }
-
-    vector<string> wordBreak(string s, vector<string>& wordDict) {
-        int n = s.length();
-        unordered_set<string> st(wordDict.begin(),wordDict.end());
-        memo.resize(n+1);
-        vis.assign(n+1,false);
-        return solve(s,0,st);
+        return dp[0];
     }
 };
