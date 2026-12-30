@@ -23,7 +23,18 @@ public:
     bool wordBreak(string s, vector<string>& wordDict) {
         int n = s.length();
         unordered_set<string> st(wordDict.begin(),wordDict.end());
-        vector<int> memo(n+1,-1);// -1:Not computed , 0 : invalid , 1: valid
-        return solve(s,0,st,memo);
+        vector<bool> dp(n+1);
+        dp[n] = true;
+        for(int i=n-1;i>=0;i--){
+            for(int j=i;j<n;j++){
+                string word = s.substr(i,j-i+1);
+                if(st.find(word) != st.end()){
+                    if(dp[j+1]){
+                        dp[i] = true;
+                    }
+                }
+            }
+        }
+        return dp[0];
     }
 };
