@@ -3,34 +3,31 @@ public:
 
     int mod = 1e9 + 7;
 
-    int solve(string &s,int idx,int k,int a,int b,vector<vector<int>> &memo){
-        int n = s.length();
-        if(k == 5){
-            return 1;
-        }
-        if(idx == n){
-            return 0;
-        }
-        if(memo[idx][k] != -1){
-            return memo[idx][k];
-        }
-        int digit = s[idx] - '0';
-        int skip = solve(s,idx+1,k,a,b,memo);
-        bool canTake = (k == 2) || ((k == 0 || k == 4) ? digit == a : digit == b);
-        int take = 0;
-        if(canTake){
-            take = solve(s,idx+1,k+1,a,b,memo);
-        }
-        return memo[idx][k] = (take + skip) % mod;
-    }
-
     int countPalindromes(string s) {
         int n = s.length();
         long long ans = 0;
         for(int a=0;a<=9;a++){
             for(int b=0;b<=9;b++){
-                vector<vector<int>> memo(n+1,vector<int> (5,-1));
-                ans += solve(s,0,0,a,b,memo);
+                vector<vector<int>> dp(n+1,vector<int> (6));
+                for(int i=0;i<=5;i++){
+                    dp[n][i] = 0;
+                }
+                for(int i=0;i<=n;i++){
+                    dp[i][5] = 1;
+                }
+                for(int i=n-1;i>=0;i--){
+                    for(int k=4;k>=0;k--){
+                        int skip = dp[i+1][k];
+                        int digit = s[i] - '0';
+                        bool canTake = (k == 2) || ((k == 0 || k == 4) ? digit == a : digit == b);
+                        int take = 0;
+                        if(canTake){
+                            take = dp[i+1][k+1];
+                        }
+                        dp[i][k] = (take + skip) % mod;
+                    }
+                }
+                ans += dp[0][0];
                 ans %= mod;
             }
         }
