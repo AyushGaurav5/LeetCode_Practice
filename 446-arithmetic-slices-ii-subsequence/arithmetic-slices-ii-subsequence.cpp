@@ -21,13 +21,21 @@ public:
 
     int numberOfArithmeticSlices(vector<int>& nums) {
         int n = nums.size();
-        int ans = 0;
-        vector<vector<int>> memo(n+1,vector<int> (n+1,-1));
-        for(int i=0;i<n;i++){
-            for(int j=i+1;j<n;j++){
-                ans += solve(nums,i,j,memo) - 1;
+        long long ans = 0;
+        vector<vector<int>> dp(n+1,vector<int> (n+1,0));
+        for(int j=1;j<n;j++){
+            for(int i=0;i<j;i++){
+                dp[i][j] = 1;
+                long long diff =(long long) nums[j] - nums[i];
+                for(int k=0;k<i;k++){
+                    long long newDiff = (long long)nums[i] - nums[k];
+                    if(diff == newDiff){
+                        dp[i][j] += dp[k][i];
+                    }
+                }
+                ans += dp[i][j] - 1;
             }
         }
-        return ans;
+        return (int)ans;
     }
 };
